@@ -1,42 +1,47 @@
-# Sistema de inventario y gestión comercial
+# Sistema de inventario — Backend API
 
-API REST para administrar información de inventario y operaciones comerciales. El proyecto está desarrollado con **Node.js, Express y MongoDB**, organizado por rutas, controladores, modelos y middleware.
+API REST para un sistema de gestión de inventario, desarrollada con **Node.js, Express y MongoDB**. Este repositorio contiene el servidor, los modelos de datos, la lógica de negocio y las rutas de la API.
 
-> Proyecto de desarrollo personal. Consulta el código y configura las variables de entorno antes de ejecutarlo en un entorno local.
+## Arquitectura del proyecto
 
-## Funcionalidades implementadas en la API
+El sistema está separado en dos repositorios:
 
-- **Artículos:** crear, consultar, actualizar y cambiar el estado de los artículos; consultar por categoría y por nivel de stock.
+| Componente | Tecnología | Repositorio |
+|---|---|---|
+| Backend | Node.js, Express, MongoDB, Mongoose | [INVENTARIO](https://github.com/CarlosEduardoNino/INVENTARIO) |
+| Frontend | Vue 3, Vite, Axios, Pinia | [INVENTARIOF](https://github.com/CarlosEduardoNino/INVENTARIOF) |
+
+El frontend utiliza Axios para consumir la API bajo el prefijo `/api`. El cliente agrega el token de autenticación mediante el encabezado `x-token`.
+
+## Recursos de la API
+
+- **Artículos:** crear, consultar, actualizar y cambiar el estado de los artículos; consultar por categoría y nivel de stock.
 - **Categorías:** crear, consultar, actualizar y activar o inactivar categorías.
 - **Movimientos:** registrar y actualizar movimientos; consultar por tipo, estado, identificador y rango de fechas.
 - **Terceros:** gestionar clientes y proveedores, consultar por tipo y actualizar su estado.
 - **Usuarios:** registro, inicio de sesión, actualización de datos y contraseña, consulta y cambio de estado.
-- **Validación y acceso:** validación de datos con Express Validator y protección de rutas mediante JSON Web Tokens.
+- **Validación y acceso:** Express Validator y protección de rutas mediante JSON Web Tokens.
 
 ## Tecnologías
 
-| Tecnología | Uso |
-|---|---|
-| Node.js | Entorno de ejecución |
-| Express 4 | Servidor y API REST |
-| MongoDB / Mongoose | Persistencia de datos y modelos |
-| JSON Web Token | Autenticación basada en tokens |
-| bcryptjs | Hash de contraseñas |
-| express-validator | Validación de entradas |
-| dotenv | Variables de entorno |
-| CORS | Configuración de acceso entre orígenes |
+- Node.js y Express 4.
+- MongoDB y Mongoose.
+- JSON Web Token.
+- bcryptjs.
+- express-validator.
+- dotenv y CORS.
 
-## Estructura del proyecto
+## Estructura
 
 ```text
 INVENTARIO/
-├── controllers/    # Lógica de las operaciones
-├── helpers/        # Funciones auxiliares
-├── middleware/     # Validación de datos y JWT
-├── models/         # Modelos de MongoDB
-├── public/         # Recursos estáticos
-├── routes/         # Endpoints de la API
-├── app.js          # Configuración y arranque del servidor
+├── controllers/
+├── helpers/
+├── middleware/
+├── models/
+├── public/
+├── routes/
+├── app.js
 ├── package.json
 └── .gitignore
 ```
@@ -44,44 +49,33 @@ INVENTARIO/
 ## Requisitos
 
 - Node.js y npm.
-- Una instancia de MongoDB accesible desde el equipo.
+- Una instancia de MongoDB accesible.
 
-## Instalación y ejecución local
+## Instalación
 
-1. Clona el repositorio:
+```bash
+git clone https://github.com/CarlosEduardoNino/INVENTARIO.git
+cd INVENTARIO
+npm install
+```
 
-   ```bash
-   git clone https://github.com/CarlosEduardoNino/INVENTARIO.git
-   cd INVENTARIO
-   ```
+Crea un archivo local `.env` en la raíz:
 
-2. Instala las dependencias:
+```env
+PORT=3000
+MONGODB_CNX=mongodb://127.0.0.1:27017/nombre_de_tu_base
+JWT_SECRET=pon_aqui_un_secreto_largo_y_aleatorio
+```
 
-   ```bash
-   npm install
-   ```
+No publiques el archivo `.env` ni compartas sus valores. Usa un secreto fuerte y único.
 
-3. Crea un archivo `.env` en la raíz del proyecto con tus propios valores:
+Inicia el servidor:
 
-   ```env
-   PORT=3000
-   MONGODB_CNX=mongodb://127.0.0.1:27017/nombre_de_tu_base
-   JWT_SECRET= reemplaza_esto_por_un_secreto_largo_y_aleatorio
-   ```
-
-   No publiques este archivo ni compartas sus valores. Usa un secreto fuerte y único para `JWT_SECRET`.
-
-4. Inicia el servidor:
-
-   ```bash
-   npm start
-   ```
-
-La API quedará escuchando en el puerto configurado (por defecto, **3000**).
+```bash
+npm start
+```
 
 ## Rutas principales
-
-Las rutas están agrupadas bajo estos prefijos:
 
 | Recurso | Prefijo |
 |---|---|
@@ -91,15 +85,15 @@ Las rutas están agrupadas bajo estos prefijos:
 | Terceros | `/api/Terceros` |
 | Usuarios | `/api/Usuarios` |
 
-Las rutas protegidas esperan el token JWT en la cabecera `x-token`. Revisa los archivos de `routes/` para conocer los métodos HTTP, parámetros y validaciones de cada endpoint.
+Las rutas protegidas esperan el token JWT en el encabezado `x-token`. Consulta los archivos de `routes/` para ver métodos, parámetros y validaciones.
 
-## Estado del proyecto
+## Estado
 
-Este repositorio contiene una API en desarrollo. El script de pruebas configurado actualmente es un marcador de posición; todavía no representa una suite automatizada de pruebas. La documentación describe la estructura y las rutas identificadas en el código.
+Backend en desarrollo. La documentación refleja las rutas y la estructura identificadas en el código. El script de pruebas actual es un marcador de posición, no una suite automatizada. La integración completa debe validarse mediante pruebas de ejecución de extremo a extremo.
 
 ## Autor
 
 **Carlos Eduardo Niño Ferreira**
 
-- GitHub: [@CarlosEduardoNino](https://github.com/CarlosEduardoNino)
-- Perfil profesional: [github.com/CarlosEduardoNino](https://github.com/CarlosEduardoNino)
+- [Perfil de GitHub](https://github.com/CarlosEduardoNino)
+- [Frontend INVENTARIOF](https://github.com/CarlosEduardoNino/INVENTARIOF)
